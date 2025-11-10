@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #E069E4;
+  --secondary: #8A2BE2;
+  --background: #0C0B1D;
+  --surface: #141332;
+  --text: #ffffff;
+  --text-secondary: #94A3B8;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white min-h-screen font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input, select, textarea {
+    @apply focus:ring-offset-background-surface;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 rounded-full hover:bg-primary/30;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl font-bold mb-4;
+    background: linear-gradient(to right, #fff, #a0aec0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-bold mb-3;
+    background: linear-gradient(to right, #fff, #a0aec0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-[#16162a] rounded-xl p-6 shadow-lg border border-gray-800;
+    background: linear-gradient(145deg, rgba(22,22,42,0.9), rgba(22,22,42,0.95));
+    backdrop-filter: blur(10px);
+  }
+
+  .button-primary {
+    @apply px-6 py-2 rounded-lg bg-gradient-to-r from-[#7928ca] to-[#ff0080] 
+    text-white font-medium hover:opacity-90 transition-opacity;
+  }
+
+  .button-secondary {
+    @apply px-6 py-2 rounded-lg border border-gray-700 hover:border-gray-500 
+    text-gray-300 font-medium transition-colors;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 rounded-lg bg-[#1e1e38] border border-gray-700 
+    text-white placeholder-gray-500 focus:outline-none focus:border-[#7928ca] transition-colors;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-2 px-4 py-2 rounded-lg text-gray-400 hover:text-white 
+    hover:bg-[#1e1e38] transition-colors;
+  }
+
+  .nav-link.active {
+    @apply text-white bg-gradient-to-r from-[#7928ca] to-[#ff0080];
+  }
+}
+
